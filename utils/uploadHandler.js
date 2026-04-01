@@ -35,5 +35,9 @@ module.exports = {
         storage: storageSetting,
         limits: 5 * 1024 * 1024,
         fileFilter: filterExcel
+    }),
+    uploadAny: multer({
+        storage: storageSetting,
+        limits: 5 * 1024 * 1024
     })
 }

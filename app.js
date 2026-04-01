@@ -4,6 +4,7 @@ var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 let mongoose = require('mongoose')
+require('dotenv').config()
 
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
@@ -29,8 +30,9 @@ app.use('/api/v1/categories', require('./routes/categories'))
 app.use('/api/v1/auth', require('./routes/auth'))
 app.use('/api/v1/carts', require('./routes/cart'))
 app.use('/api/v1/upload', require('./routes/upload'))
+app.use('/api/v1/messages', require('./routes/messages'))
 
-mongoose.connect('mongodb://localhost:27017/NNPTUD-C4');
+mongoose.connect(process.env.MONGODB_URI);
 mongoose.connection.on('connected', function () {
   console.log("connected");
 })
